@@ -12,7 +12,7 @@ IntrX began as the replacement for LangChain.js inside a production IT-support a
 ## Install
 
 ```sh
-npm install @datrax-eu/intrx
+npm install @badcat19/intrx
 ```
 
 Node.js 20.3 or later. ES modules only.
@@ -20,7 +20,7 @@ Node.js 20.3 or later. ES modules only.
 ## Quick start
 
 ```js
-import { createAgent, createModel } from '@datrax-eu/intrx';
+import { createAgent, createModel } from '@badcat19/intrx';
 
 const model = createModel({
   provider: 'openai',                       // any OpenAI-compatible server
@@ -65,7 +65,7 @@ Before `run` is called, the arguments are checked against the schema the model w
 ## The loop
 
 ```js
-import { runLoop } from '@datrax-eu/intrx';
+import { runLoop } from '@badcat19/intrx';
 
 const { output, steps, stopped } = await runLoop({
   model,
@@ -91,7 +91,7 @@ What it does, and why:
 ## Pause, resume with a note, stop
 
 ```js
-import { createRunRegistry, runLoop } from '@datrax-eu/intrx';
+import { createRunRegistry, runLoop } from '@badcat19/intrx';
 
 const runs = createRunRegistry();
 const run = runs.startRun({ sessionId, deadlineMs: 180_000, onDeadline: () => controller.abort(), signal: controller.signal });
@@ -143,7 +143,7 @@ All model and embedding calls go through `postJson`:
 - **Timeout**: 600 s per attempt by default.
 
 ```js
-import { configureHttp } from '@datrax-eu/intrx';
+import { configureHttp } from '@badcat19/intrx';
 configureHttp({ userAgent: 'my-app/1.0', retries: [1000, 3000], timeoutMs: 120_000, logger: console });
 ```
 
@@ -152,7 +152,7 @@ Each client also takes `http: { … }` to override these for its own calls. Intr
 ## Retrieval
 
 ```js
-import { ollamaEmbedder, qdrantStore, ensureCollection, searcher, createIngestStore } from '@datrax-eu/intrx';
+import { ollamaEmbedder, qdrantStore, ensureCollection, searcher, createIngestStore } from '@badcat19/intrx';
 
 const embedder = ollamaEmbedder({ url: 'http://localhost:11434', model: 'nomic-embed-text' });
 const store = qdrantStore({ url: 'http://localhost:6333', collection: 'docs' });

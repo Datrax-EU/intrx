@@ -1,5 +1,5 @@
 {
-  "name": "@datrax-eu/intrx",
+  "name": "@badcat19/intrx",
   "version": "0.1.0",
   "description": "A small agent harness with no dependencies: model clients (OpenAI-compatible, Anthropic, Ollama), an agent loop with pause, resume-with-a-note and stop, and RAG helpers for Ollama and Qdrant.",
   "keywords": ["agent", "llm", "tool-calling", "harness", "vllm", "anthropic", "ollama", "qdrant", "rag", "human-in-the-loop"],

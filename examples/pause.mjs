@@ -5,7 +5,7 @@
 //
 // In a real service, pauseRuns / resumeRun / stopRun sit behind your own API,
 // and listRuns() shows a person what each run is about to do.
-import { createModel, createRunRegistry, runLoop, system, user } from '@datrax-eu/intrx';
+import { createModel, createRunRegistry, runLoop, system, user } from '@badcat19/intrx';
 
 const model = createModel({
   provider: 'openai',

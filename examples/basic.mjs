@@ -2,7 +2,7 @@
 //
 //   BASE_URL=https://api.openai.com/v1 API_KEY=sk-... MODEL=gpt-4o-mini node examples/basic.mjs
 //   BASE_URL=http://localhost:8000/v1 MODEL=Qwen/Qwen3-8B node examples/basic.mjs     (vLLM)
-import { createAgent, createModel } from '@datrax-eu/intrx';
+import { createAgent, createModel } from '@badcat19/intrx';
 
 const model = createModel({
   provider: 'openai',
