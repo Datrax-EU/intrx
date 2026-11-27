@@ -18,7 +18,8 @@ publish:
   rules:
     - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
   script:
-    - test "$CI_COMMIT_TAG" = "v$(sed -n 's/^  "version": "\(.*\)",$/\1/p' package.json)"
+    - |
+      test "$CI_COMMIT_TAG" = "v$(sed -n 's/^  "version": "\(.*\)",$/\1/p' package.json)"
     - ci/test.sh
     - >-
       docker run --rm -u "$(id -u)" -e NPM_TOKEN -e npm_config_cache=/tmp/npm -v "$PWD":/w:ro -w /w node:24.22.1-bookworm-slim
