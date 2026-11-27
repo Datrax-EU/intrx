@@ -11,8 +11,4 @@ done
 rm -f ci-test.log
 # What npm would publish: only src/ and the top-level documents.
 docker run --rm --network none -u "$(id -u)" -e npm_config_cache=/tmp/npm -v "$PWD":/w:ro -w /w node:24.22.1-bookworm-slim \
-  npm pack --dry-run --json 2>/dev/null | node -e '
-    const files = JSON.parse(require("fs").readFileSync(0, "utf8"))[0].files.map(f => f.path);
-    const extra = files.filter(f => !/^(src\/.*\.js|README\.md|LICENSE|NOTICE|CHANGELOG\.md|package\.json)$/.test(f));
-    console.log(`npm pack: ${files.length} files`);
-    if (extra.length) { console.error("unexpected files in the package:", extra); process.exit(1); }'
+  sh -c 'npm pack --dry-run --json 2>/dev/null | node scripts/check-pack.mjs'
