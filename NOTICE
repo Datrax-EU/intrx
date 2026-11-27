@@ -1,0 +1,8 @@
+IntrX
+Copyright 2026 Dorian-Catalin Badirca
+
+This product includes software developed by Dorian-Catalin Badirca.
+
+src/splitter.js is a port of RecursiveCharacterTextSplitter from
+LangChain.js (@langchain/textsplitters), Copyright (c) LangChain, Inc.,
+licensed under the MIT License.

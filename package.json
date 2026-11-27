@@ -1,0 +1,37 @@
+{
+  "name": "@datrax-eu/intrx",
+  "version": "0.1.0",
+  "description": "A small agent harness with no dependencies: model clients (OpenAI-compatible, Anthropic, Ollama), an agent loop with pause, resume-with-a-note and stop, and RAG helpers for Ollama and Qdrant.",
+  "keywords": ["agent", "llm", "tool-calling", "harness", "vllm", "anthropic", "ollama", "qdrant", "rag", "human-in-the-loop"],
+  "license": "Apache-2.0",
+  "author": "Dorian-Catalin Badirca <badircador@gmail.com>",
+  "homepage": "https://github.com/datrax-eu/intrx#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/datrax-eu/intrx.git" },
+  "bugs": { "url": "https://github.com/datrax-eu/intrx/issues" },
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./messages": "./src/messages.js",
+    "./schema": "./src/schema.js",
+    "./loop": "./src/loop.js",
+    "./agent": "./src/agent.js",
+    "./model": "./src/model.js",
+    "./runs": "./src/runs.js",
+    "./http": "./src/http.js",
+    "./rag": "./src/rag.js",
+    "./splitter": "./src/splitter.js",
+    "./providers/openai": "./src/providers/openai.js",
+    "./providers/anthropic": "./src/providers/anthropic.js",
+    "./providers/ollama": "./src/providers/ollama.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["src", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md"],
+  "sideEffects": false,
+  "engines": { "node": ">=20.3" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "publishConfig": { "access": "public" }
+}

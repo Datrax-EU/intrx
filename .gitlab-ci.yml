@@ -1,0 +1,25 @@
+# Checks every push and merge request; publishes to npm from a version tag.
+# The runner is chosen by the project variable RUNNER_TAG.
+stages: [check, release]
+
+default:
+  tags: [$RUNNER_TAG]
+  interruptible: true
+
+test:
+  stage: check
+  script: ci/test.sh
+
+# A tag vX.Y.Z publishes that version. NPM_TOKEN is a protected, masked project
+# variable (an npm granular token that may publish this package only), and
+# version tags are protected, so only a maintainer can release.
+publish:
+  stage: release
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
+  script:
+    - test "$CI_COMMIT_TAG" = "v$(sed -n 's/^  "version": "\(.*\)",$/\1/p' package.json)"
+    - ci/test.sh
+    - >-
+      docker run --rm -u "$(id -u)" -e NPM_TOKEN -e npm_config_cache=/tmp/npm -v "$PWD":/w:ro -w /w node:24.22.1-bookworm-slim
+      sh -c 'printf "//registry.npmjs.org/:_authToken=%s\n" "$NPM_TOKEN" > /tmp/npmrc && npm publish --userconfig /tmp/npmrc --access public'
